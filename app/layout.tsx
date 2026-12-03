@@ -1,0 +1,32 @@
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/source-serif-4";
+import "./globals.css";
+import { profile } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: `${profile.name} | Ethical hacker`,
+  description: `${profile.name} is an ethical hacker and penetration tester. Web application, API and network security testing.`,
+};
+
+export const viewport: Viewport = {
+  themeColor: "#edefec",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en">
+      <body>
+        <a
+          href="#main"
+          className="absolute left-4 top-4 z-50 -translate-y-20 bg-ink px-4 py-2 font-display text-paper focus:translate-y-0"
+        >
+          Skip to content
+        </a>
+        {children}
+      </body>
+    </html>
+  );
+}

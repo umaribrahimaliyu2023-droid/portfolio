@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens.
+ * paper     cool, slightly green-grey page colour (not cream)
+ * ink       deep navy used for text, redaction bars and the closing section
+ * muted     secondary text, 5.3:1 on paper
+ * highlight marker yellow, used only for things that answer an action
+ * cobalt    keyboard focus on light backgrounds
+ */
+@theme {
+  --color-paper: #edefec;
+  --color-ink: #101826;
+  --color-muted: #566174;
+  --color-highlight: #ffe45c;
+  --color-cobalt: #2740e8;
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui,
+    sans-serif;
+  --font-serif: "Source Serif 4 Variable", ui-serif, Georgia, serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-highlight);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-cobalt);
+  outline-offset: 3px;
+}
+
+.on-dark :focus-visible {
+  outline-color: var(--color-highlight);
+}
+
+/*
+ * Declassify: the single orchestrated motion on the page.
+ * Each headline word starts covered by an ink bar that retracts to the right,
+ * one word after another, the way a redacted document is declassified.
+ * The text is always present in the DOM; the bar is a decorative overlay.
+ */
+.declass {
+  position: relative;
+  display: inline-block;
+}
+
+.declass::after {
+  content: "";
+  position: absolute;
+  inset: -0.04em -0.06em -0.1em;
+  background: var(--color-ink);
+  transform-origin: right center;
+  animation: declass 650ms cubic-bezier(0.76, 0, 0.24, 1) both;
+  animation-delay: calc(350ms + var(--i, 0) * 110ms);
+  pointer-events: none;
+}
+
+@keyframes declass {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .declass::after {
+    display: none;
+  }
+}

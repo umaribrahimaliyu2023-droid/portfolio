@@ -75,6 +75,22 @@ body {
   pointer-events: none;
 }
 
+/* The portrait is revealed the same way, starting while the headline plays. */
+.declass-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.declass-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-ink);
+  transform-origin: right center;
+  animation: declass 900ms cubic-bezier(0.76, 0, 0.24, 1) 700ms both;
+  pointer-events: none;
+}
+
 @keyframes declass {
   from {
     transform: scaleX(1);
@@ -89,7 +105,8 @@ body {
     scroll-behavior: auto;
   }
 
-  .declass::after {
+  .declass::after,
+  .declass-image::after {
     display: none;
   }
 }

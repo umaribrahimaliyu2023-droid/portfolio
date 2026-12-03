@@ -1,25 +1,14 @@
+import Section from "@/components/Section";
 import { about, profile } from "@/lib/content";
 
 export default function About() {
   return (
-    <section
-      id="about"
-      aria-labelledby="about-heading"
-      className="scroll-mt-16 border-t border-ink/15"
-    >
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[5fr_4fr] lg:gap-20">
-        <div>
-          <h2
-            id="about-heading"
-            className="font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl"
-          >
-            {about.heading}
-          </h2>
-          <div className="mt-8 max-w-prose space-y-6">
-            {about.paragraphs.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
+    <Section id="about" heading={about.heading}>
+      <div className="grid gap-12 lg:grid-cols-[5fr_4fr] lg:gap-20">
+        <div className="max-w-prose space-y-6">
+          {about.paragraphs.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
         </div>
 
         <dl className="self-start border-t-2 border-ink">
@@ -38,6 +27,6 @@ export default function About() {
           </div>
         </dl>
       </div>
-    </section>
+    </Section>
   );
 }

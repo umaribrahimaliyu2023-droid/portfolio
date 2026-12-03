@@ -8,6 +8,12 @@ export const profile = {
   role: "Ethical hacker and penetration tester",
   location: "City, Country", // PLACEHOLDER
   email: "hello@example.com", // PLACEHOLDER
+  // PLACEHOLDER: drop your photo in /public and point `src` at it.
+  // A portrait at a 4:5 ratio (for example 1200x1500) fits the frame best.
+  image: {
+    src: "/profile-placeholder.svg",
+    alt: "Portrait of the site owner",
+  },
 };
 
 export const navLinks = [
@@ -18,8 +24,7 @@ export const navLinks = [
 
 export const hero = {
   // Each word is revealed in turn by the declassify animation.
-  headline: ["I break into systems", "so attackers can't."],
-  intro:
+  headline: ["I break into systems", "so attackers can't."],  intro:
     "I'm a penetration tester. Companies hire me to attack their web apps, networks and people before a real criminal does, then I show them how to close every door I found.",
   primaryCta: { label: "See my projects", href: "#projects" },
   secondaryCta: { label: "Get in touch", href: "#contact" },
@@ -47,6 +52,8 @@ export type Project = {
   outcome: string;
   tags: string[];
   href?: string;
+  /** Optional 16:10 screenshot or diagram. A placeholder shows when omitted. */
+  image?: { src: string; alt: string };
 };
 
 // PLACEHOLDER projects. Swap in real engagements, CTF write-ups or tools.

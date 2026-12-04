@@ -3,16 +3,18 @@
  * Anything marked PLACEHOLDER is stand-in text. Replace it with your own details.
  */
 
+const name = "Jane Smith"; // PLACEHOLDER
+
 export const profile = {
-  name: "Your Name", // PLACEHOLDER
-  role: "Ethical hacker and penetration tester",
-  location: "City, Country", // PLACEHOLDER
-  email: "hello@example.com", // PLACEHOLDER
+  name,
+  role: "Ethical hacker and penetration tester", // PLACEHOLDER
+  location: "Austin, Texas", // PLACEHOLDER
+  email: "jane.smith@example.com", // PLACEHOLDER
   // PLACEHOLDER: drop your photo in /public and point `src` at it.
   // A portrait at a 4:5 ratio (for example 1200x1500) fits the frame best.
   image: {
     src: "/profile-placeholder.svg",
-    alt: "Portrait of the site owner",
+    alt: `Portrait of ${name}`,
   },
 };
 
@@ -24,24 +26,54 @@ export const navLinks = [
 
 export const hero = {
   // Each word is revealed in turn by the declassify animation.
-  headline: ["I break into systems", "so attackers can't."],  intro:
-    "I'm a penetration tester. Companies hire me to attack their web apps, networks and people before a real criminal does, then I show them how to close every door I found.",
+  headline: ["I break into systems", "so attackers can't."],
+  intro:
+    "Companies hire me to attack their web apps, networks and people before a real criminal does, then I show them how to close every door I found.",
   primaryCta: { label: "See my projects", href: "#projects" },
   secondaryCta: { label: "Get in touch", href: "#contact" },
 };
 
 export const about = {
   heading: "Hired to think like the attacker",
+  // PLACEHOLDER: everything in this block is sample background. Replace it
+  // with your own story, qualifications and skills.
   paragraphs: [
-    // PLACEHOLDER: replace with your own story.
-    "I started by taking things apart: routers, old phones, then web apps. I found out that most breaches don't come from clever zero-days. They come from a forgotten admin page or a password reused for years.",
-    "Today I test web applications, APIs and internal networks, and I write reports that engineers can act on the same day. A finding is only useful if the team can reproduce it and knows how to fix it.",
+    "I'm Jane, a penetration tester based in Austin. I started by taking things apart: routers, old phones, then web apps. I found out that most breaches don't come from clever zero-days. They come from a forgotten admin page or a password reused for years.",
+    "Today I test web applications, APIs and internal networks for a living, and I write reports that engineers can act on the same day. A finding is only useful if the team can reproduce it and knows how to fix it.",
   ],
   facts: [
+    { term: "Experience", detail: "5 years in offensive security" },
     { term: "Focus", detail: "Web apps, APIs, Active Directory" },
-    { term: "Certifications", detail: "OSCP, CEH (PLACEHOLDER)" },
+    { term: "Availability", detail: "Open to new engagements" },
+  ],
+  education: [
+    {
+      title: "BSc Cybersecurity and Digital Forensics",
+      place: "Example University",
+      period: "2017 to 2021",
+    },
+    {
+      title: "Offensive Security Certified Professional (OSCP)",
+      place: "OffSec",
+      period: "2022",
+    },
+    {
+      title: "Certified Ethical Hacker (CEH)",
+      place: "EC-Council",
+      period: "2021",
+    },
+  ],
+  skills: [
+    {
+      term: "Testing",
+      detail: "Web apps, APIs, Active Directory, cloud misconfigurations",
+    },
     { term: "Tools", detail: "Burp Suite, Nmap, Metasploit, BloodHound" },
-    { term: "Languages", detail: "Python, Bash, TypeScript" },
+    { term: "Code", detail: "Python, Bash, TypeScript, SQL" },
+    {
+      term: "Reporting",
+      detail: "Clear write-ups with fixes engineers can ship",
+    },
   ],
 };
 

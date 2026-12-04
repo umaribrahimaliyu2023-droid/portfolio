@@ -30,7 +30,12 @@ export default function Hero() {
             ))}
           </h1>
 
-          <p className="mt-8 max-w-xl text-xl leading-relaxed sm:text-2xl sm:leading-relaxed">
+          <p className="mt-8 font-display">
+            <span className="block text-2xl font-bold">{profile.name}</span>
+            <span className="block text-lg text-muted">{profile.role}</span>
+          </p>
+
+          <p className="mt-6 max-w-xl text-xl leading-relaxed sm:text-2xl sm:leading-relaxed">
             {hero.intro}
           </p>
 
@@ -50,7 +55,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <figure className="mx-auto w-full max-w-sm lg:max-w-none">
+        <div className="mx-auto w-full max-w-sm lg:max-w-none">
           <div className="relative isolate">
             <div
               aria-hidden="true"
@@ -68,11 +73,7 @@ export default function Hero() {
               />
             </div>
           </div>
-          <figcaption className="mt-6 font-display">
-            <span className="block text-lg font-bold">{profile.name}</span>
-            <span className="block text-base text-muted">{profile.role}</span>
-          </figcaption>
-        </figure>
+        </div>
       </div>
     </section>
   );

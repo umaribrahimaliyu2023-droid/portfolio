@@ -24,7 +24,8 @@ export default function Section({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={`scroll-mt-16 ${
+      // scroll-mt clears the sticky navbar (about 73px) when jumping to a section.
+      className={`scroll-mt-20 ${
         dark ? "on-dark bg-ink text-paper" : "border-t border-line"
       }`}
     >

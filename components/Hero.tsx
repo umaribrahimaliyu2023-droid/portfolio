@@ -8,7 +8,7 @@ export default function Hero() {
 
   return (
     <section id="top" className="scroll-mt-20">
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-12 sm:px-8 sm:pb-28 sm:pt-20 lg:min-h-[calc(100svh-4.25rem)] lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-12 sm:px-8 sm:pb-28 sm:pt-20 lg:min-h-[calc(100svh-4.6rem)] lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16">
         <div>
           <h1 className="font-display text-[clamp(2.75rem,7.2vw,5.75rem)] font-extrabold leading-[0.98] tracking-tight">
             {hero.headline.map((line) => (

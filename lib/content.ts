@@ -157,12 +157,23 @@ export const projectsPage = {
     "Client engagements, open-source tools and research. Client names and details are left out where the work is confidential.",
 };
 
+// PLACEHOLDER URLs. Replace each with your own profile link. The footer shows
+// all of these as icons; the contact section reuses GitHub and LinkedIn.
+export const socials = [
+  { id: "whatsapp", label: "WhatsApp", href: "https://wa.me/15555550123" },
+  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/" },
+  { id: "youtube", label: "YouTube", href: "https://www.youtube.com/" },
+  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/" },
+  { id: "github", label: "GitHub", href: "https://github.com/" },
+  { id: "twitter", label: "Twitter (X)", href: "https://x.com/" },
+] as const;
+
+export type SocialId = (typeof socials)[number]["id"];
+
 export const contact = {
   heading: "Let's find the holes before someone else does",
   body: "Need a penetration test, a security review, or a second opinion on a fix? Tell me what you're protecting and I'll reply within two working days.",
-  links: [
-    // PLACEHOLDER URLs
-    { label: "GitHub", href: "https://github.com/" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/" },
-  ],
+  links: socials.filter(
+    (social) => social.id === "github" || social.id === "linkedin",
+  ),
 };

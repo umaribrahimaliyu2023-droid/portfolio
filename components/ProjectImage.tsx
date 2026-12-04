@@ -22,7 +22,7 @@ export default function ProjectImage({ image }: Pick<Project, "image">) {
   return (
     <div
       aria-hidden="true"
-      className="flex aspect-[16/10] w-full items-center justify-center bg-ink/[0.06] font-display text-sm text-muted [background-image:repeating-linear-gradient(135deg,transparent_0_10px,rgb(16_24_38/0.05)_10px_11px)]"
+      className="flex aspect-[16/10] w-full items-center justify-center bg-line/40 font-display text-sm text-muted [background-image:repeating-linear-gradient(135deg,transparent_0_10px,var(--color-line)_10px_11px)]"
     >
       Project image
     </div>

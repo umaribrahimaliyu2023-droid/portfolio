@@ -18,6 +18,10 @@ All copy lives in `lib/content.ts`. Anything marked `PLACEHOLDER` is stand-in te
 - **Profile photo:** put your image in `public/` and set `profile.image.src` (a 4:5 portrait works best). The default is `public/profile-placeholder.svg`.
 - **Project images:** add `image: { src, alt }` to a project (16:10 works best). Projects without one show a hatched placeholder.
 
+## Colors and logo
+
+The whole palette is defined once, with notes on what each color is for, at the top of `app/globals.css`. Change a value there and the site updates everywhere. The logo (`components/Logo.tsx`) takes its initials from `profile.name`, so it updates when you set your name. The favicon is `app/icon.svg`.
+
 ## Structure
 
 ```

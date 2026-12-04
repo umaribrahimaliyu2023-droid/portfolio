@@ -25,7 +25,7 @@ export default function Section({
       id={id}
       aria-labelledby={headingId}
       className={`scroll-mt-16 ${
-        dark ? "on-dark bg-ink text-paper" : "border-t border-ink/15"
+        dark ? "on-dark bg-ink text-paper" : "border-t border-line"
       }`}
     >
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">

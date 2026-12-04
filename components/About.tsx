@@ -15,13 +15,13 @@ export default function About() {
           {about.facts.map((fact) => (
             <div
               key={fact.term}
-              className="grid grid-cols-[8.5rem_1fr] gap-4 border-b border-ink/15 py-4"
+              className="grid grid-cols-[8.5rem_1fr] gap-4 border-b border-line py-4"
             >
               <dt className="font-display font-semibold">{fact.term}</dt>
               <dd className="text-muted">{fact.detail}</dd>
             </div>
           ))}
-          <div className="grid grid-cols-[8.5rem_1fr] gap-4 border-b border-ink/15 py-4">
+          <div className="grid grid-cols-[8.5rem_1fr] gap-4 border-b border-line py-4">
             <dt className="font-display font-semibold">Based in</dt>
             <dd className="text-muted">{profile.location}</dd>
           </div>

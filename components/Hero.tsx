@@ -56,7 +56,7 @@ export default function Hero() {
               aria-hidden="true"
               className="absolute inset-0 -z-10 translate-x-3 translate-y-3 bg-highlight sm:translate-x-4 sm:translate-y-4"
             />
-            <div className="declass-image bg-ink/5">
+            <div className="declass-image bg-line/40">
               <Image
                 src={profile.image.src}
                 alt={profile.image.alt}

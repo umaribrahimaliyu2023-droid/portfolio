@@ -11,7 +11,7 @@ export default function Projects() {
             key={project.title}
             // The whole card is clickable through the title link; show the
             // focus ring on the card, not on the title text.
-            className="group relative flex flex-col border border-ink/15 bg-white/40 transition-colors hover:border-ink has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-cobalt"
+            className="group relative flex flex-col border border-line bg-surface transition-colors hover:border-ink has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-cobalt"
           >
             <ProjectImage image={project.image} />
 
@@ -39,7 +39,7 @@ export default function Projects() {
 
               <ul className="mt-auto flex flex-wrap gap-2 pt-6 font-display text-sm">
                 {project.tags.map((tag) => (
-                  <li key={tag} className="border border-ink/30 px-2.5 py-0.5">
+                  <li key={tag} className="bg-paper px-2.5 py-0.5">
                     {tag}
                   </li>
                 ))}

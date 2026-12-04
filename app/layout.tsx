@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#edefec",
+  themeColor: "#edefec", // must stay equal to --color-paper in globals.css
 };
 
 export default function RootLayout({

@@ -1,17 +1,32 @@
 @import "tailwindcss";
 
 /*
- * Design tokens.
- * paper     cool, slightly green-grey page colour (not cream)
- * ink       deep navy used for text, redaction bars and the closing section
- * muted     secondary text, 5.3:1 on paper
- * highlight marker yellow, used only for things that answer an action
- * cobalt    keyboard focus on light backgrounds
+ * Colour system. Every colour on the site comes from this list.
+ *
+ * Neutrals
+ * paper      page background, a cool grey-green (not cream)
+ * surface    raised panels such as project cards, one step lighter than paper
+ * ink        text, logo tile, redaction bars and the closing section
+ * muted      secondary text (5.4:1 on paper, 5.9:1 on surface)
+ * line       hairlines and borders on paper or surface
+ * line-dark  hairlines on ink
+ *
+ * Accents
+ * highlight  marker yellow: the logo bar, the portrait offset, hover sweeps and
+ *            the email button. Always sits on ink or beside ink text (14:1).
+ * cobalt     keyboard focus ring on light backgrounds (6.1:1 on paper)
+ *
+ * Opacity is used only for translucency: body text on ink (text-paper/80), the
+ * navbar, and the tinted image frames (line/40). Everything else uses the
+ * named tokens directly.
  */
 @theme {
   --color-paper: #edefec;
+  --color-surface: #f7f8f6;
   --color-ink: #101826;
   --color-muted: #566174;
+  --color-line: #c5cbc8;
+  --color-line-dark: #313844;
   --color-highlight: #ffe45c;
   --color-cobalt: #2740e8;
 

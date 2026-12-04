@@ -15,6 +15,7 @@
  * highlight  marker yellow: the logo bar, the portrait offset, hover sweeps and
  *            the email button. Always sits on ink or beside ink text (14:1).
  * cobalt     keyboard focus ring on light backgrounds (6.1:1 on paper)
+ * alert      form error text and borders, only ever on ink (8.7:1)
  *
  * Opacity is used only for translucency: body text on ink (text-paper/80), the
  * navbar, and the tinted image frames (line/40). Everything else uses the
@@ -29,6 +30,7 @@
   --color-line-dark: #313844;
   --color-highlight: #ffe45c;
   --color-cobalt: #2740e8;
+  --color-alert: #ff9a86;
 
   --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui,
     sans-serif;

@@ -19,6 +19,18 @@ All copy lives in `lib/content.ts`. Anything marked `PLACEHOLDER` is stand-in te
 - **Project images:** add `image: { src, alt }` to a project (16:10 works best). Projects without one show a hatched placeholder.
 - **Project links:** add `links: { github, demo }` to a project; either one is optional. A project with no links is labelled "Confidential client work". Set `featured: true` to show a project on the home page. Every project appears on the `/projects` page.
 
+## Contact form (Supabase)
+
+Messages from the contact form are saved to a Supabase table. Set it up once:
+
+1. Create a free project at https://supabase.com.
+2. In the dashboard, open **SQL Editor**, paste in `supabase/contact_messages.sql`, and run it. This creates the table and makes it insert-only for the site's public key, so the key can add messages but never read them.
+3. Open **Project Settings > API** and copy the **Project URL** and the public key (called "anon" or "publishable").
+4. Locally, copy `.env.example` to `.env.local` and fill in the two values. On Netlify, add `SUPABASE_URL` and `SUPABASE_ANON_KEY` under **Site configuration > Environment variables**, then redeploy.
+5. Read messages in Supabase under **Table Editor > contact_messages**.
+
+The form checks every field on the server (`lib/contact.ts`), so the rules apply even without JavaScript. A hidden field catches simple spam bots. There is no email notification or rate limiting yet; those are good next steps.
+
 ## Colors and logo
 
 The whole palette is defined once, with notes on what each color is for, at the top of `app/globals.css`. Change a value there and the site updates everywhere. The logo (`components/Logo.tsx`) takes its initials from `profile.name`, so it updates when you set your name. The favicon is `app/icon.svg`.
@@ -31,4 +43,6 @@ components/   Navbar, Hero, About, Projects, Contact, Footer, plus Section (shar
               spacing and headings) and ProjectImage (image or placeholder)
 public/       static images
 lib/content.ts  every piece of site copy
+lib/contact.ts  contact form validation rules
+supabase/       SQL for the contact messages table
 ```

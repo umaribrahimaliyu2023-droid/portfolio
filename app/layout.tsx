@@ -17,7 +17,9 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    // data-scroll-behavior keeps the smooth anchor scrolling from globals.css
+    // working with client-side navigation between pages.
+    <html lang="en" data-scroll-behavior="smooth">
       <body>
         <a
           href="#main"

@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Logo from "@/components/Logo";
 import { navLinks, profile } from "@/lib/content";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   // Close the mobile menu with Escape.
   useEffect(() => {
@@ -23,25 +26,33 @@ export default function Navbar() {
         aria-label="Primary"
         className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8"
       >
-        <a
-          href="#top"
+        <Link
+          href="/"
           className="flex items-center gap-3 font-display text-lg font-bold tracking-tight"
         >
           <Logo />
           {profile.name}
-        </a>
+        </Link>
 
         <ul className="hidden gap-8 font-display text-base font-medium sm:flex">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="py-1 underline decoration-transparent decoration-2 underline-offset-8 transition-colors hover:decoration-ink"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
+          {navLinks.map((link) => {
+            const current = pathname === link.href;
+            return (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  aria-current={current ? "page" : undefined}
+                  className={`py-1 underline decoration-2 underline-offset-8 transition-colors ${
+                    current
+                      ? "decoration-ink"
+                      : "decoration-transparent hover:decoration-ink"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
 
         <button
@@ -62,13 +73,14 @@ export default function Navbar() {
         >
           {navLinks.map((link) => (
             <li key={link.href} className="border-b border-line last:border-0">
-              <a
+              <Link
                 href={link.href}
+                aria-current={pathname === link.href ? "page" : undefined}
                 className="block py-4"
                 onClick={() => setOpen(false)}
               >
                 {link.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

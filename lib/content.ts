@@ -19,9 +19,9 @@ export const profile = {
 };
 
 export const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/#about" },
+  { label: "Projects", href: "/projects" },
+  { label: "Contact", href: "/#contact" },
 ] as const;
 
 export const hero = {
@@ -83,7 +83,10 @@ export type Project = {
   summary: string;
   outcome: string;
   tags: string[];
-  href?: string;
+  /** Public links. Leave both out for confidential client work. */
+  links?: { github?: string; demo?: string };
+  /** Shown on the home page. Every project appears on /projects. */
+  featured?: boolean;
   /** Optional 16:10 screenshot or diagram. A placeholder shows when omitted. */
   image?: { src: string; alt: string };
 };
@@ -97,6 +100,7 @@ export const projects: Project[] = [
       "Full black-box test of an e-commerce platform and its payment API.",
     outcome: "14 findings, 3 critical, all fixed within a month.",
     tags: ["OWASP Top 10", "Burp Suite", "API security"],
+    featured: true,
   },
   {
     title: "Active Directory attack path mapping",
@@ -105,6 +109,7 @@ export const projects: Project[] = [
       "Mapped how a single phished workstation could reach domain admin.",
     outcome: "Shortest path to domain admin cut from 4 hops to none.",
     tags: ["BloodHound", "Kerberos", "Lateral movement"],
+    featured: true,
   },
   {
     title: "Subdomain takeover scanner",
@@ -113,7 +118,8 @@ export const projects: Project[] = [
       "A small Python tool that finds dangling DNS records pointing at unclaimed services.",
     outcome: "Used to report 20+ valid issues through bug bounty programs.",
     tags: ["Python", "DNS", "Bug bounty"],
-    href: "https://github.com/",
+    links: { github: "https://github.com/" },
+    featured: true,
   },
   {
     title: "Capture the flag write-ups",
@@ -122,9 +128,34 @@ export const projects: Project[] = [
       "Step-by-step solutions to machines and challenges, written for people learning the craft.",
     outcome: "Top 1% on a public training platform.",
     tags: ["CTF", "Writing", "Reverse engineering"],
-    href: "https://github.com/",
+    links: { github: "https://github.com/", demo: "https://example.com/" },
+    featured: true,
+  },
+  {
+    title: "Phishing awareness simulator",
+    kind: "Security awareness",
+    summary:
+      "A self-hosted tool that sends safe, labelled test emails and shows teams which lures they fell for.",
+    outcome: "Click rate fell from 31% to 9% over three campaigns.",
+    tags: ["Python", "Social engineering", "Training"],
+    links: { github: "https://github.com/", demo: "https://example.com/" },
+  },
+  {
+    title: "Detection lab",
+    kind: "Research",
+    summary:
+      "A virtual lab that replays common attacks and records exactly what a defender would see in the logs.",
+    outcome: "12 detection rules published and reused by other teams.",
+    tags: ["Blue team", "Sigma", "Logging"],
+    links: { github: "https://github.com/" },
   },
 ];
+
+export const projectsPage = {
+  heading: "Projects",
+  intro:
+    "Client engagements, open-source tools and research. Client names and details are left out where the work is confidential.",
+};
 
 export const contact = {
   heading: "Let's find the holes before someone else does",

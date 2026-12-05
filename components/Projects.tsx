@@ -8,8 +8,8 @@ export default function Projects() {
   const featured = projects.filter((project) => project.featured);
 
   return (
-    <Section id="projects" heading="Selected work">
-      <ul className="grid gap-8 sm:grid-cols-2">
+    <Section id="projects" heading="Practical learning">
+      <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {featured.map((project) => (
           <ProjectCard key={project.title} project={project} />
         ))}

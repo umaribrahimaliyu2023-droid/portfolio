@@ -1,13 +1,14 @@
 /**
  * All site copy lives here so it can be edited without touching components.
- * Anything marked PLACEHOLDER is stand-in text. Replace it with your own details.
+ * Everything below comes from the owner's CV. Anything marked PLACEHOLDER is
+ * stand-in text that still needs a real value.
  */
 
 const name = "Umar Ibrahim Aliyu";
 
 export const profile = {
   name,
-  role: "Ethical hacker and penetration tester", // PLACEHOLDER
+  role: "Cybersecurity learner, ethical hacking",
   location: "Sabon Garin Narabi, Toro, Bauchi State, Nigeria",
   email: "humiyak001@gmail.com",
   // To change the photo, replace public/profile.jpg or point `src` at a new
@@ -25,54 +26,47 @@ export const navLinks = [
 ] as const;
 
 export const hero = {
-  // Each word is revealed in turn by the declassify animation.
-  headline: ["I break into systems", "so attackers can't."],
+  // The motto from the CV. Each word is revealed in turn by the declassify
+  // animation, so keep each line to a single word.
+  headline: ["Learning.", "Practiced.", "Responsible."],
   intro:
-    "Companies hire me to attack their web apps, networks and people before a real criminal does, then I show them how to close every door I found.",
+    "I'm a beginner cybersecurity learner studying ethical hacking. I practise in safe labs, on systems I own or have permission to test.",
   primaryCta: { label: "See my projects", href: "#projects" },
   secondaryCta: { label: "Get in touch", href: "#contact" },
 };
 
 export const about = {
-  heading: "Hired to think like the attacker",
-  // PLACEHOLDER: everything in this block is sample background. Replace it
-  // with your own story, qualifications and skills.
+  heading: "Learning ethical hacking the safe way",
   paragraphs: [
-    "I'm Umar, a penetration tester. I started by taking things apart: routers, old phones, then web apps. I found out that most breaches don't come from clever zero-days. They come from a forgotten admin page or a password reused for years.",
-    "Today I test web applications, APIs and internal networks for a living, and I write reports that engineers can act on the same day. A finding is only useful if the team can reproduce it and knows how to fix it.",
+    "I'm Umar, a beginner cybersecurity learner building practical skills in Linux, networking, Python and ethical hacking through guided study and safe lab practice.",
+    "I build and test simple Python socket programs in a local lab, practise basic network troubleshooting, and learn security concepts responsibly: only on systems I own or have permission to test.",
   ],
   facts: [
-    { term: "Experience", detail: "5 years in offensive security" },
-    { term: "Focus", detail: "Web apps, APIs, Active Directory" },
-    { term: "Availability", detail: "Open to new engagements" },
+    { term: "Stage", detail: "Beginner cybersecurity learner" },
+    { term: "Focus", detail: "Linux, networking, Python, ethical hacking" },
+    {
+      term: "Practice",
+      detail: "Safe labs, only on systems I own or have permission to test",
+    },
   ],
   education: [
     {
-      title: "BSc Cybersecurity and Digital Forensics",
-      place: "Example University",
-      period: "2017 to 2021",
-    },
-    {
-      title: "Offensive Security Certified Professional (OSCP)",
-      place: "OffSec",
-      period: "2022",
-    },
-    {
-      title: "Certified Ethical Hacker (CEH)",
-      place: "EC-Council",
-      period: "2021",
+      title: "Mechatronics Engineering",
+      place: "Abubakar Tafawa Balewa University, Bauchi",
+      period: "Currently in 300 level",
     },
   ],
   skills: [
     {
-      term: "Testing",
-      detail: "Web apps, APIs, Active Directory, cloud misconfigurations",
+      term: "Systems",
+      detail: "Linux and Kali fundamentals, command line and file management",
     },
-    { term: "Tools", detail: "Burp Suite, Nmap, Metasploit, BloodHound" },
-    { term: "Code", detail: "Python, Bash, TypeScript, SQL" },
+    { term: "Networking", detail: "IP, DNS, HTTP and HTTPS basics" },
+    { term: "Code", detail: "Python fundamentals for cybersecurity" },
     {
-      term: "Reporting",
-      detail: "Clear write-ups with fixes engineers can ship",
+      term: "Tools",
+      detail:
+        "Kali Linux, VirtualBox, Windows command line and PowerShell, basic networking utilities",
     },
   ],
 };
@@ -81,9 +75,10 @@ export type Project = {
   title: string;
   kind: string;
   summary: string;
-  outcome: string;
+  /** A measurable result. Leave it out unless there is a real one. */
+  outcome?: string;
   tags: string[];
-  /** Public links. Leave both out for confidential client work. */
+  /** Public links. Leave both out if the work is not published yet. */
   links?: { github?: string; demo?: string };
   /** Shown on the home page. Every project appears on /projects. */
   featured?: boolean;
@@ -91,70 +86,38 @@ export type Project = {
   image?: { src: string; alt: string };
 };
 
-// PLACEHOLDER projects. Swap in real engagements, CTF write-ups or tools.
+// Practice from the CV. Add a GitHub link to a project once its code is online.
 export const projects: Project[] = [
   {
-    title: "Retail platform penetration test",
-    kind: "Web application assessment",
+    title: "Python socket programs",
+    kind: "Local lab practice",
     summary:
-      "Full black-box test of an e-commerce platform and its payment API.",
-    outcome: "14 findings, 3 critical, all fixed within a month.",
-    tags: ["OWASP Top 10", "Burp Suite", "API security"],
+      "Simple client and server programs that talk to each other over a network, built and tested only inside my own lab.",
+    tags: ["Python", "Sockets", "Networking"],
     featured: true,
   },
   {
-    title: "Active Directory attack path mapping",
-    kind: "Internal network assessment",
+    title: "Network troubleshooting",
+    kind: "Hands-on practice",
     summary:
-      "Mapped how a single phished workstation could reach domain admin.",
-    outcome: "Shortest path to domain admin cut from 4 hops to none.",
-    tags: ["BloodHound", "Kerberos", "Lateral movement"],
+      "Practising how to work out why a connection fails, using basic networking utilities and the Windows command line and PowerShell.",
+    tags: ["IP and DNS", "Command line", "PowerShell"],
     featured: true,
   },
   {
-    title: "Subdomain takeover scanner",
-    kind: "Open-source tool",
+    title: "Kali Linux and VirtualBox lab",
+    kind: "Safe practice environment",
     summary:
-      "A small Python tool that finds dangling DNS records pointing at unclaimed services.",
-    outcome: "Used to report 20+ valid issues through bug bounty programs.",
-    tags: ["Python", "DNS", "Bug bounty"],
-    links: { github: "https://github.com/" },
+      "A virtual lab where I practise ethical hacking concepts on systems I own, so nothing I learn touches anyone else's.",
+    tags: ["Kali Linux", "VirtualBox", "Ethical hacking"],
     featured: true,
-  },
-  {
-    title: "Capture the flag write-ups",
-    kind: "Research and training",
-    summary:
-      "Step-by-step solutions to machines and challenges, written for people learning the craft.",
-    outcome: "Top 1% on a public training platform.",
-    tags: ["CTF", "Writing", "Reverse engineering"],
-    links: { github: "https://github.com/", demo: "https://example.com/" },
-    featured: true,
-  },
-  {
-    title: "Phishing awareness simulator",
-    kind: "Security awareness",
-    summary:
-      "A self-hosted tool that sends safe, labelled test emails and shows teams which lures they fell for.",
-    outcome: "Click rate fell from 31% to 9% over three campaigns.",
-    tags: ["Python", "Social engineering", "Training"],
-    links: { github: "https://github.com/", demo: "https://example.com/" },
-  },
-  {
-    title: "Detection lab",
-    kind: "Research",
-    summary:
-      "A virtual lab that replays common attacks and records exactly what a defender would see in the logs.",
-    outcome: "12 detection rules published and reused by other teams.",
-    tags: ["Blue team", "Sigma", "Logging"],
-    links: { github: "https://github.com/" },
   },
 ];
 
 export const projectsPage = {
   heading: "Projects",
   intro:
-    "Client engagements, open-source tools and research. Client names and details are left out where the work is confidential.",
+    "Practice from my learning labs. I only test systems I own or have permission to test.",
 };
 
 // The footer shows all of these as icons; the contact section reuses GitHub
@@ -166,15 +129,15 @@ export const socials = [
   { id: "facebook", label: "Facebook", href: "https://www.facebook.com/humuyak" },
   { id: "youtube", label: "YouTube", href: "https://www.youtube.com/@Humiyak-001" },
   { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/umar-ibrahim-1903a33b3" },
-  { id: "github", label: "GitHub", href: "https://github.com/" }, // PLACEHOLDER
+  { id: "github", label: "GitHub", href: "https://github.com/umaribrahimaliyu2023-droid" },
   { id: "twitter", label: "Twitter (X)", href: "https://x.com/" }, // PLACEHOLDER
 ] as const;
 
 export type SocialId = (typeof socials)[number]["id"];
 
 export const contact = {
-  heading: "Let's find the holes before someone else does",
-  body: "Need a penetration test, a security review, or a second opinion on a fix? Tell me what you're protecting and I'll reply within two working days.",
+  heading: "Let's connect",
+  body: "Questions, advice, or an opportunity for a learner? Send me a message and I'll reply as soon as I can.",
   links: socials.filter(
     (social) => social.id === "github" || social.id === "linkedin",
   ),

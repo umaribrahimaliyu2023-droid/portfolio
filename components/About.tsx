@@ -35,16 +35,15 @@ export default function About() {
             {about.education.map((item) => (
               <li key={item.title} className="border-b border-line py-4">
                 <p className="font-display font-semibold">{item.title}</p>
-                <p className="text-muted">
-                  {item.place}, {item.period}
-                </p>
+                <p className="text-muted">{item.place}</p>
+                <p className="text-muted">{item.period}</p>
               </li>
             ))}
           </ul>
         </div>
 
         <div>
-          <h3 className="font-display text-2xl font-bold">Skills</h3>
+          <h3 className="font-display text-2xl font-bold">What I&apos;m learning</h3>
           <dl className="mt-6 border-t-2 border-ink">
             {about.skills.map((skill) => (
               <div key={skill.term} className={row}>

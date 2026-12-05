@@ -5,8 +5,8 @@ import "./globals.css";
 import { profile } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: `${profile.name} | Ethical hacker`,
-  description: `${profile.name} is an ethical hacker and penetration tester. Web application, API and network security testing.`,
+  title: `${profile.name} | Cybersecurity learner`,
+  description: `${profile.name} is a cybersecurity learner studying ethical hacking: Linux, networking and Python, practised in safe labs.`,
 };
 
 export const viewport: Viewport = {

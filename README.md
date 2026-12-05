@@ -18,7 +18,7 @@ All copy lives in `lib/content.ts`. Anything marked `PLACEHOLDER` is stand-in te
 - **Profile photo:** `public/profile.jpg`. To change it, replace that file (a 4:5 portrait works best) or put a new image in `public/` and set `profile.image.src`.
 - **Project images:** add `image: { src, alt }` to a project (16:10 works best). Projects without one show a hatched placeholder.
 - **Social links:** edit the `socials` list in `lib/content.ts`. The footer shows every entry as an icon, and the contact section reuses the GitHub and LinkedIn entries.
-- **Project links:** add `links: { github, demo }` to a project; either one is optional. A project with no links is labelled "Confidential client work". Set `featured: true` to show a project on the home page. Every project appears on the `/projects` page.
+- **Project links:** add `links: { github, demo }` to a project; either one is optional, and a project with no links simply shows none. `outcome` is optional too: add it only for a real, measurable result. Set `featured: true` to show a project on the home page. Every project appears on the `/projects` page.
 
 ## Contact form (Supabase)
 

@@ -55,7 +55,9 @@ export default function ProjectCard({
         <p className="mt-1 font-display text-base text-muted">{project.kind}</p>
 
         <p className="mt-6">{project.summary}</p>
-        <p className="mt-2 font-semibold">{project.outcome}</p>
+        {project.outcome && (
+          <p className="mt-2 font-semibold">{project.outcome}</p>
+        )}
 
         <ul className="mt-auto flex flex-wrap gap-2 pt-6 font-display text-sm">
           {project.tags.map((tag) => (
@@ -65,28 +67,24 @@ export default function ProjectCard({
           ))}
         </ul>
 
-        <div className="mt-6 border-t border-line pt-4 font-display">
-          {hasLinks ? (
-            <div className="flex flex-wrap gap-x-6 gap-y-2 font-semibold">
-              {links?.github && (
-                <ExternalLink
-                  href={links.github}
-                  label="GitHub"
-                  title={project.title}
-                />
-              )}
-              {links?.demo && (
-                <ExternalLink
-                  href={links.demo}
-                  label="Live demo"
-                  title={project.title}
-                />
-              )}
-            </div>
-          ) : (
-            <p className="text-muted">Confidential client work</p>
-          )}
-        </div>
+        {hasLinks && (
+          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-4 font-display font-semibold">
+            {links?.github && (
+              <ExternalLink
+                href={links.github}
+                label="GitHub"
+                title={project.title}
+              />
+            )}
+            {links?.demo && (
+              <ExternalLink
+                href={links.demo}
+                label="Live demo"
+                title={project.title}
+              />
+            )}
+          </div>
+        )}
       </div>
     </li>
   );

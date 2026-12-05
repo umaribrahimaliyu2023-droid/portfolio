@@ -7,7 +7,7 @@ import { profile, projects, projectsPage } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: `Projects | ${profile.name}`,
-  description: `Security projects by ${profile.name}: penetration tests, open-source tools and research.`,
+  description: `Lab projects and practice by ${profile.name}: Python, networking and ethical hacking in safe environments.`,
 };
 
 export default function ProjectsPage() {

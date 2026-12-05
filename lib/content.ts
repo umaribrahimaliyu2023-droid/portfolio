@@ -160,7 +160,8 @@ export const projectsPage = {
 // The footer shows all of these as icons; the contact section reuses GitHub
 // and LinkedIn. Entries marked PLACEHOLDER still need your own profile link.
 export const socials = [
-  { id: "whatsapp", label: "WhatsApp", href: "https://wa.me/15555550123" }, // PLACEHOLDER
+  // wa.me needs the international format: Nigeria's +234 replaces the leading 0.
+  { id: "whatsapp", label: "WhatsApp", href: "https://wa.me/2347014948485" },
   { id: "instagram", label: "Instagram", href: "https://www.instagram.com/humiyak010" },
   { id: "facebook", label: "Facebook", href: "https://www.facebook.com/humuyak" },
   { id: "youtube", label: "YouTube", href: "https://www.youtube.com/@Humiyak-001" },

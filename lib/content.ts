@@ -157,15 +157,16 @@ export const projectsPage = {
     "Client engagements, open-source tools and research. Client names and details are left out where the work is confidential.",
 };
 
-// PLACEHOLDER URLs. Replace each with your own profile link. The footer shows
-// all of these as icons; the contact section reuses GitHub and LinkedIn.
+// The footer shows all of these as icons; the contact section reuses GitHub
+// and LinkedIn. Entries marked PLACEHOLDER still need your own profile link.
 export const socials = [
-  { id: "whatsapp", label: "WhatsApp", href: "https://wa.me/15555550123" },
-  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/" },
-  { id: "youtube", label: "YouTube", href: "https://www.youtube.com/" },
-  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/" },
-  { id: "github", label: "GitHub", href: "https://github.com/" },
-  { id: "twitter", label: "Twitter (X)", href: "https://x.com/" },
+  { id: "whatsapp", label: "WhatsApp", href: "https://wa.me/15555550123" }, // PLACEHOLDER
+  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/humiyak010" },
+  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/humuyak" },
+  { id: "youtube", label: "YouTube", href: "https://www.youtube.com/@Humiyak-001" },
+  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/umar-ibrahim-1903a33b3" },
+  { id: "github", label: "GitHub", href: "https://github.com/" }, // PLACEHOLDER
+  { id: "twitter", label: "Twitter (X)", href: "https://x.com/" }, // PLACEHOLDER
 ] as const;
 
 export type SocialId = (typeof socials)[number]["id"];

@@ -8,8 +8,8 @@ const name = "Umar Ibrahim Aliyu";
 export const profile = {
   name,
   role: "Ethical hacker and penetration tester", // PLACEHOLDER
-  location: "City, Country", // PLACEHOLDER
-  email: "umar@example.com", // PLACEHOLDER
+  location: "Sabon Garin Narabi, Toro, Bauchi State, Nigeria",
+  email: "humiyak001@gmail.com",
   // To change the photo, replace public/profile.jpg or point `src` at a new
   // file in /public. A 4:5 portrait (for example 960x1200) fits the frame best.
   image: {

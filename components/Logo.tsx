@@ -1,13 +1,13 @@
 import { profile } from "@/lib/content";
 
-/** Up to two initials from a full name: "Ada Lovelace" becomes "AL". */
+/**
+ * First and last initials of a full name: "Ada Lovelace" becomes "AL" and
+ * "Umar Ibrahim Aliyu" becomes "UA". A single name gives one letter.
+ */
 function initials(name: string): string {
-  return name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part.charAt(0).toUpperCase())
-    .join("");
+  const parts = name.trim().split(/\s+/);
+  const picked = parts.length > 1 ? [parts[0], parts[parts.length - 1]] : parts;
+  return picked.map((part) => part.charAt(0).toUpperCase()).join("");
 }
 
 /**

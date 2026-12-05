@@ -28,10 +28,10 @@ export default function Navbar() {
       >
         <Link
           href="/"
-          className="flex items-center gap-3 font-display text-lg font-bold tracking-tight"
+          className="flex min-w-0 items-center gap-3 font-display text-lg font-bold tracking-tight"
         >
           <Logo />
-          {profile.name}
+          <span className="truncate">{profile.name}</span>
         </Link>
 
         <ul className="hidden gap-8 font-display text-base font-medium sm:flex">

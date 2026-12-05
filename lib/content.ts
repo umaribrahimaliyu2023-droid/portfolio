@@ -3,13 +3,13 @@
  * Anything marked PLACEHOLDER is stand-in text. Replace it with your own details.
  */
 
-const name = "Jane Smith"; // PLACEHOLDER
+const name = "Umar Ibrahim Aliyu";
 
 export const profile = {
   name,
   role: "Ethical hacker and penetration tester", // PLACEHOLDER
-  location: "Austin, Texas", // PLACEHOLDER
-  email: "jane.smith@example.com", // PLACEHOLDER
+  location: "City, Country", // PLACEHOLDER
+  email: "umar@example.com", // PLACEHOLDER
   // To change the photo, replace public/profile.jpg or point `src` at a new
   // file in /public. A 4:5 portrait (for example 960x1200) fits the frame best.
   image: {
@@ -38,7 +38,7 @@ export const about = {
   // PLACEHOLDER: everything in this block is sample background. Replace it
   // with your own story, qualifications and skills.
   paragraphs: [
-    "I'm Jane, a penetration tester based in Austin. I started by taking things apart: routers, old phones, then web apps. I found out that most breaches don't come from clever zero-days. They come from a forgotten admin page or a password reused for years.",
+    "I'm Umar, a penetration tester. I started by taking things apart: routers, old phones, then web apps. I found out that most breaches don't come from clever zero-days. They come from a forgotten admin page or a password reused for years.",
     "Today I test web applications, APIs and internal networks for a living, and I write reports that engineers can act on the same day. A finding is only useful if the team can reproduce it and knows how to fix it.",
   ],
   facts: [

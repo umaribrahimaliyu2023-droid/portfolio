@@ -10,10 +10,10 @@ export const profile = {
   role: "Ethical hacker and penetration tester", // PLACEHOLDER
   location: "Austin, Texas", // PLACEHOLDER
   email: "jane.smith@example.com", // PLACEHOLDER
-  // PLACEHOLDER: drop your photo in /public and point `src` at it.
-  // A portrait at a 4:5 ratio (for example 1200x1500) fits the frame best.
+  // To change the photo, replace public/profile.jpg or point `src` at a new
+  // file in /public. A 4:5 portrait (for example 960x1200) fits the frame best.
   image: {
-    src: "/profile-placeholder.svg",
+    src: "/profile.jpg",
     alt: `Portrait of ${name}`,
   },
 };
